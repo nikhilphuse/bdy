@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nainika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-bg: #fffafa;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-bg);
+            overflow-x: hidden;
+            color: #4a4a4a;
+            scroll-behavior: smooth;
+        }
+        .handwritten { font-family: 'Great Vibes', cursive; }
+
+        /* Animations */
+        .reveal-text { animation: reveal 2.5s ease-out forwards; }
+        @keyframes reveal {
+            0% { opacity: 0; transform: translateY(30px); letter-spacing: 0.3em; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 0.15em; }
+        }
+
+        /* Polaroid Gallery Styling */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #fdf2f2;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 15px 30px rgba(255,133,161,0.2);
+            z-index: 20;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(10%);
+        }
+
+        /* Letter Styling */
+        .letter-content {
+            display: none;
+            background: #ffffff;
+            box-shadow: 0 25px 60px rgba(255,133,161,0.1);
+            border-radius: 20px;
+            padding: 45px;
+            animation: openLetter 1s forwards;
+        }
+        @keyframes openLetter {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Particles */
+        .heart-particle {
+            position: fixed;
+            color: var(--primary-pink);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 6s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <section class="h-screen flex flex-col items-center justify-center text-center px-4 relative z-10">
+        <div class="reveal-text">
+            <h2 class="text-xl md:text-2xl text-pink-300 font-light uppercase tracking-[0.5em] mb-4">Happy Birthday</h2>
+            <h1 class="text-8xl md:text-[10rem] text-pink-500 handwritten">Nainika</h1>
+            <div class="mt-20 animate-bounce text-pink-200">
+                <i data-lucide="chevron-down" class="mx-auto w-8 h-8"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 max-w-6xl mx-auto relative z-10">
+        <h3 class="text-center text-pink-400 handwritten text-5xl mb-16">Beautiful Memories</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="polaroid rotate-[-3deg]" style="animation-delay: 0.1s;">
+                <img src="1.jpg" alt="Memory 1">
+                <p class="handwritten text-center mt-4 text-pink-400 text-xl">Your Smile</p>
+            </div>
+            <div class="polaroid rotate-[2deg]" style="animation-delay: 0.3s;">
+                <img src="2.jpg" alt="Memory 2">
+                <p class="handwritten text-center mt-4 text-pink-400 text-xl">Pure Magic</p>
+            </div>
+            <div class="polaroid rotate-[-2deg]" style="animation-delay: 0.5s;">
+                <img src="3.jpg" alt="Memory 3">
+                <p class="handwritten text-center mt-4 text-pink-400 text-xl">My Favorite</p>
+            </div>
+            <div class="polaroid rotate-[4deg]" style="animation-delay: 0.7s;">
+                <img src="4.jpg" alt="Memory 4">
+                <p class="handwritten text-center mt-4 text-pink-400 text-xl">Always You</p>
+            </div>
+        </div>
+        <p class="text-center text-[10px] text-gray-300 uppercase tracking-widest mt-12">Hover over the photos to see the magic</p>
+    </section>
+
+    <section class="py-24 px-6 relative z-10 mb-20">
+        <div class="max-w-[650px] mx-auto">
+            <div id="envelope" class="bg-white p-16 rounded-3xl shadow-lg text-center cursor-pointer border border-pink-50 hover:border-pink-200 transition-all group" onclick="openLetter()">
+                <i data-lucide="mail" class="w-16 h-16 mx-auto text-pink-100 mb-6 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-3xl handwritten text-pink-400">A Heartfelt Note</h3>
+                <p class="text-[10px] text-gray-400 mt-4 uppercase tracking-[0.2em]">Open your birthday letter</p>
+            </div>
+
+            <div id="letter" class="letter-content">
+                <div id="typewriter" class="text-gray-600 italic leading-relaxed text-lg"></div>
+                <div class="mt-12 pt-8 border-t border-pink-50 text-right">
+                    <p class="handwritten text-4xl text-pink-500">Always Yours,</p>
+                    <p class="text-gray-300 text-[10px] uppercase tracking-widest mt-2">Forever & Always</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-pink-200 text-[10px] tracking-[0.5em] uppercase">
+        Happy Birthday Nainika
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Floating Hearts
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. Letter Typing Logic
+        const letterText = `Happy Birthday to my favorite girl 💕 \n\nYou have the kind of smile that makes everything feel okay and a heart that makes people feel safe. Having you in my life is one of the best things that ever happened to me.\n\nI’m grateful for every laugh, every late talk, every little moment we share. I hope this year wraps you in love, happiness, and all the magic you deserve ✨🌸\n\nAlways here, always cheering for you 🤍`;
+
+        function openLetter() {
+            document.getElementById('envelope').style.display = 'none';
+            const letter = document.getElementById('letter');
+            letter.style.display = 'block';
+            typeText();
+        }
+
+        let index = 0;
+        function typeText() {
+            const target = document.getElementById("typewriter");
+            if (index < letterText.length) {
+                const char = letterText.charAt(index);
+                target.innerHTML += char === "\n" ? "<br>" : char;
+                index++;
+                let speed = (char === '.' || char === '💕') ? 500 : 40;
+                setTimeout(typeText, speed);
+            }
+        }
+    </script>
+</body>
+</html>
